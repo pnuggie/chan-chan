@@ -53,10 +53,11 @@ print(r"""
 files = []
 loadfiles()
     
+print("Chan-chan: to save anyone to their own special '.chan' file <3 (v1.0)")
+print()
+print("loading Chan-chan...") #pos kept pissing me off during the making of this pos
+
 while True: # nice menu huh
-    print("Chan-chan: to save anyone to their own special '.chan' file <3 (v1.0)")
-    print()
-    print("loading Chan-chan...")
     sleep(2)
 
     print("total files:", len(files))
@@ -117,6 +118,11 @@ while True: # nice menu huh
 
         found = False
 
+        if filename.lower() == "chan-chan":
+            print("\n--- secret file opened! ---")
+            print("name: Chan-chan!\nage: forever <3 (born 2026)\ntraits: super kawaii!")
+            print()
+
         for f in files:  # below, the .lower() makes it so anything like Hello and hello can both appear as a search result
             if f["name"].lower() == filename.lower(): # the 'name' is a key/variable, as seen above. should match
                 print("\n--- file opened ---")
@@ -127,7 +133,7 @@ while True: # nice menu huh
                 found = True
                 break
 
-        if not found:
+        if not found and not "chan-chan":
             print(".chan file not found. :(")
             print()
 
@@ -186,7 +192,7 @@ while True: # nice menu huh
                     f["name"] = newname
                     savefiles()
 
-                    Path(oldfilename).unlink() # delete og after replacement. this save is important
+                    Path(oldfilename).unlink() # delete og after replacement. this save is important.
 
                 elif changeitem == "age":
                     try:
@@ -206,7 +212,7 @@ while True: # nice menu huh
                 print()
                 print("now its:", f["name"], f["age"], f["traits"])
 
-                break
+                break # i dont even need an else here, waow
 
         if not found:
             print("file not found. :(")
@@ -220,22 +226,22 @@ while True: # nice menu huh
 
     elif choice == 7:
         print("hello!! welcome to Chan-chan's info section!")
-        sleep(1)
+        sleep(2)
         print()
         print("Chan-chan can save character files for you, including their precious information! although, Chan-chan has a few limitations.\nfor example, Chan-chan sucks at working around human errors >.<")
-        sleep(1)
+        sleep(5)
         print()
         print("you search for things by name, in .chan files. for example:\nif i want Chan-chan's info, i'm going to choose option 3, search cHan-ChAn (any case!), and it will retrieve Chan-chan's info for me!")
-        sleep(1)
+        sleep(5)
         print()
-        print("the characters are saved in their own '.chan' files! how kawaii!~ ne? you can even make one for Chan-chan, and put whatever you like!")
+        print("the characters are saved in their own '.chan' files! how kawaii!~ ne?")
         sleep(1)
         print()
         print("if you want to manipulate them without the help of Chan-chan, Chan-chan will be a little sad...\nbut yes, you can find your beloved's .chan file in your file explorer! it's just a cuter text file, after all.")
-        sleep(1)
+        sleep(3)
         print()
         print("traits can be anything you want! they dont have to necessarily be traits, but they make more sense.\nyou can have long winded explanations of lore, or a short one word trait.")
-        sleep(1)
+        sleep(5)
         print()
         print("Chan-chan has no gender, as Chan-chan doesn't give a shit.")
         print()
