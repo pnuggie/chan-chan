@@ -1,22 +1,29 @@
+
 from time import sleep
 import glob # LMAO
 from pathlib import Path # another new thing im adding. i dont want to mess with os, so google said this should work...
 
 # repurposed from my file simulator thingamajig
 
-# saving the files SEPERATELY!!!!!!!! 
+# saving the files SEPERATELY!!!!!!!!
 def savefiles():
     for f in files:
         filename = f["name"] + ".chan"
 
         with open(filename, "w") as file:
-            file.write(
-                f["name"] + "|" +
-                str(f["age"]) + "|" +
-                f["traits"] + "\n"
-            )
+            file.write(f"{f['name']}'s character file!!\n\n")
+            file.write("========\n\n")
 
-# loading the files and making them accessable in variables
+            file.write("Name: " + f["name"] + "\n\n")
+            file.write("Age: " + str(f["age"]) + "\n\n")
+
+            file.write("Traits:\n")
+
+            for trait in f["traits"]:
+                file.write("- " + trait + "\n")
+
+
+# loading the files and making them accessible in variables AND THEY ARE SPECIAL THEYRE SPECIAL NOW
 def loadfiles():
     chanfiles = glob.glob("*.chan")
 
@@ -25,44 +32,67 @@ def loadfiles():
         return
 
     for filename in chanfiles:
-        with open(filename, "r") as file:
-            name, age, traits = file.readline().strip().split("|")
+        try:
+            with open(filename, "r") as file:
+                lines = file.readlines()
 
             savedfile = {
-                "name": name,
-                "age": int(age),
-                "traits": traits
+                "name": "",
+                "age": 0,
+                "traits": []
             }
 
+            readingtraits = False # are we reading traits? no
+
+            for line in lines:
+                line = line.strip()
+
+                if line.startswith("Name: "):
+                    savedfile["name"] = line[6:]
+
+                elif line.startswith("Age: "):
+                    savedfile["age"] = int(line[5:])
+
+                elif line == "Traits:":
+                    readingtraits = True # are we reading traits? yes!
+
+                elif readingtraits and line.startswith("- "):
+                    savedfile["traits"].append(line[2:]) # its like folders, the traits list inside the saved file function..and 2: removes 2 characters, those being '- '
+
+            if not savedfile["name"]:
+                raise ValueError("missing character name")
+
             files.append(savedfile)
+
+        except (ValueError, OSError) as error:
+            print("could not load", filename, "-", error,":(")
+
 
 # main program
 
 print(r""" 
 
-
 ░█████╗░██╗░░██╗░█████╗░███╗░░██╗░░░░░░░█████╗░██╗░░██╗░█████╗░███╗░░██╗
 ██╔══██╗██║░░██║██╔══██╗████╗░██║░░░░░░██╔══██╗██║░░██║██╔══██╗████╗░██║
 ██║░░╚═╝███████║███████║██╔██╗██║█████╗██║░░╚═╝███████║███████║██╔██╗██║
-██║░░██╗██╔══██╗██╔══██╗██║╚████║╚════╝██║░░██╗██╔══██╗██╔══██╗██║╚████║
+██║░░██╗██╔══██║██╔══██║██║╚████║╚════╝██║░░██╗██╔══██║██╔══██║██║╚████║
 ╚█████╔╝██║░░██║██║░░██║██║░╚███║░░░░░░╚█████╔╝██║░░██║██║░░██║██║░╚███║
-░╚════╝░╚═╝░░╚═╝╚═╝░░╚═╝╚═╝░░╚══╝░░░░░░░░░░╚════╝░╚═╝░░╚═╝╚═╝░░╚═╝╚═╝░░╚══╝
+░╚════╝░╚═╝░░╚═╝╚═╝░░╚═╝╚═╝░░╚══╝░░░░░░░╚════╝░╚═╝░░╚═╝╚═╝░░╚═╝╚═╝░░╚══╝
 
 """) # required
 
 files = []
 loadfiles()
-    
-print("Chan-chan: to save anyone to their own special '.chan' file <3 (v1.0)")
+
+print("Chan-chan: to save anyone to their own special '.chan' file <3 (v2.0)")
 print()
-print("loading Chan-chan...") #pos kept pissing me off during the making of this pos
+print("loading Chan-chan...") # pos kept pissing me off during the making of this pos
 
 while True: # nice menu huh
     sleep(2)
 
     print("total files:", len(files))
 
-        
     print("""        1. add new .chan file 
         2. view all .chan files
         3. search for a .chan file
@@ -87,21 +117,32 @@ while True: # nice menu huh
             print("age must be a number!")
             continue
 
-        traits = input("character traits: ")
-
         if name.lower() == "chan-chan":
             print("Chan-chan is honoured! but you should try someone else :) ")
             continue
 
-        file = { #organises it nicely with the variables
-            "name": name, # key for the files name
+        # collecting as many traits as the user wants
+        traits = []
+
+        print("enter character traits (leave blank to finish):")
+
+        while True:
+            trait = input("- ")
+
+            if trait == "":
+                break
+
+            traits.append(trait)
+
+        character = { # organises it nicely with the variables
+            "name": name,
             "age": age,
             "traits": traits
         }
 
-        files.append(file) # appends it to my file (below)
-        savefiles() #saves :D
-        print(".chan file added!") # confirmation
+        files.append(character)
+        savefiles()
+        print(".chan file added!")
         print()
 
     elif choice == 2:
@@ -109,9 +150,14 @@ while True: # nice menu huh
             print("no .chan files yet. :( you should make one!")
             print()
         else:
-            for f in files: # go through all files and print them all cause we want them all
-                print("character name:", f["name"])
-                print()
+             print("--- CHARACTER FILES ---")
+             print()
+
+        for f in files:
+            print(f"{f['name']} | Age: {f['age']} | {len(f['traits'])} traits") # more info when viewing characters, felt it was emptier during testing
+
+        print()
+
 
     elif choice == 3:
         filename = input("enter character name to search: ")
@@ -122,18 +168,23 @@ while True: # nice menu huh
             print("\n--- secret file opened! ---")
             print("name: Chan-chan!\nage: forever <3 (born 2026)\ntraits: super kawaii!")
             print()
+            found = True
 
-        for f in files:  # below, the .lower() makes it so anything like Hello and hello can both appear as a search result
-            if f["name"].lower() == filename.lower(): # the 'name' is a key/variable, as seen above. should match
+        for f in files:
+            if f["name"].lower() == filename.lower():
                 print("\n--- file opened ---")
                 print("name:", f["name"])
-                print("age:", f["age"]) 
-                print("traits", f["traits"]) # e.g name: 'file (f)' 'name of the file' 
+                print("age:", f["age"])
+                print("traits:")
+
+                for trait in f["traits"]:
+                    print("-", trait)
+
                 print()
                 found = True
                 break
 
-        if not found and not "chan-chan":
+        if not found:
             print(".chan file not found. :(")
             print()
 
@@ -143,14 +194,14 @@ while True: # nice menu huh
         found = False
 
         for f in files:
-            if f["name"].lower() == filename.lower(): # is what user entered same as the found file wanted
+            if f["name"].lower() == filename.lower():
 
-                confirm = input("are you sure? y/n: ")
+                confirm = input("are you sure? type 'yes i do': ")
 
-                if confirm.lower() != "y":
+                if confirm.lower() != "yes i do":
                     print("deletion cancelled")
                     print()
-                    found = True
+                    found = True 
                     break
 
                 filename = f["name"] + ".chan"
@@ -169,16 +220,20 @@ while True: # nice menu huh
 
     elif choice == 5:
         filename = input("enter character to edit details of: ")
-    
+
         found = False
-    
+
         for f in files:
             if f["name"].lower() == filename.lower():
 
                 found = True
 
-                print("current content:", f["name"], f["age"], f["traits"])
-            
+                print("current content:", f["name"], f["age"])
+                print("traits:")
+
+                for trait in f["traits"]:
+                    print("-", trait)
+
                 changeitem = input("what do you want to change? (name, age, traits): ").lower()
 
                 if changeitem == "name":
@@ -189,10 +244,14 @@ while True: # nice menu huh
                         print("that's already their name! this might cause a problem with files if you force it.")
                         break
 
+                    if newname.lower() == "chan-chan":
+                        print("Chan-chan is honoured! but you should try someone else :)")
+                        break
+
                     f["name"] = newname
                     savefiles()
 
-                    Path(oldfilename).unlink() # delete og after replacement. this save is important.
+                    Path(oldfilename).unlink() # delete original after replacement
 
                 elif changeitem == "age":
                     try:
@@ -200,19 +259,37 @@ while True: # nice menu huh
                     except ValueError:
                         print("age must be a number!")
                         break
+
                 elif changeitem == "traits":
-                    f["traits"] = input("new traits: ")
+                    newtraits = []
+
+                    print("enter replacement traits (leave blank to finish):")
+
+                    while True:
+                        trait = input("- ")
+
+                        if trait == "":
+                            break
+
+                        newtraits.append(trait)
+
+                    f["traits"] = newtraits
 
                 else:
                     print("invalid category!")
                     break
 
-                savefiles() # yeah its redundant shut up it might be important
+                savefiles()
                 print("file updated!")
                 print()
-                print("now its:", f["name"], f["age"], f["traits"])
+                print("now its:", f["name"], f["age"])
+                print("traits:")
 
-                break # i dont even need an else here, waow
+                for trait in f["traits"]:
+                    print("-", trait)
+
+                print()
+                break
 
         if not found:
             print("file not found. :(")
@@ -226,23 +303,47 @@ while True: # nice menu huh
 
     elif choice == 7:
         print("hello!! welcome to Chan-chan's info section!")
-        sleep(2)
-        print()
-        print("Chan-chan can save character files for you, including their precious information! although, Chan-chan has a few limitations.\nfor example, Chan-chan sucks at working around human errors >.<")
-        sleep(5)
-        print()
-        print("you search for things by name, in .chan files. for example:\nif i want Chan-chan's info, i'm going to choose option 3, search cHan-ChAn (any case!), and it will retrieve Chan-chan's info for me!")
-        sleep(5)
-        print()
-        print("the characters are saved in their own '.chan' files! how kawaii!~ ne?")
         sleep(1)
         print()
-        print("if you want to manipulate them without the help of Chan-chan, Chan-chan will be a little sad...\nbut yes, you can find your beloved's .chan file in your file explorer! it's just a cuter text file, after all.")
-        sleep(3)
+
+        print("=== WHAT IS CHAN-CHAN? ===")
+        print("Chan-chan is a small character file manager!")
+        print("it allows you to create, view, search, edit and delete character files.")
+        sleep(2)
         print()
-        print("traits can be anything you want! they dont have to necessarily be traits, but they make more sense.\nyou can have long winded explanations of lore, or a short one word trait.")
-        sleep(5)
+
+        print("=== CHARACTER FILES ===")
+        print("each character is saved in their own '.chan' file!")
+        print("how kawaii!~ ne?")
+        print("these are essentially customised text files, so you can even")
+        print("open them in your file explorer and read or edit them yourself.")
+        sleep(2)
         print()
+
+        print("=== THE .CHAN FORMAT ===")
+        print("Chan-chan uses its own little file format to store character information.")
+        print("each file contains a name, an age and a list of traits.")
+        print("traits can be anything you want! they don't necessarily have to be")
+        print("personality traits. you can include lore, descriptions, or short explanations.")
+        sleep(2)
+        print()
+
+        print("=== SEARCHING ===")
+        print("you can search for characters by name using option 3.")
+        print("searches are not case-sensitive!")
+        print("for example, searching 'cHaN-cHaN' will still find Chan-chan.")
+        sleep(2)
+        print()
+
+        print("=== LIMITATIONS ===")
+        print("Chan-chan is still a little silly and isn't particularly good")
+        print("at handling human errors. invalid or incorrectly formatted files")
+        print("may cause problems.")
+        print("please be nice to your .chan files. >_<")
+        sleep(2)
+        print()
+
+        print("=== IMPORTANT INFORMATION ===")
         print("Chan-chan has no gender, as Chan-chan doesn't give a shit.")
         print()
 
