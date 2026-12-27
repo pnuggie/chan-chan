@@ -84,7 +84,7 @@ The program has its own reader and writer for this format. When saving, Python d
 
 ...The `.chan` extension is custom to this project. It isn't an established file format, just a customised text file. But it's pretty convincing, right?!
 
-## Limitations in v2.0
+## Limitations in v2.1
 
 This is still an early version of the project. It's ~~fucking shit~~ got a few issues, mostly regarding user errors and file handling.
 
