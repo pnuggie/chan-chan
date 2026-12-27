@@ -2,7 +2,7 @@
 
 Reused parts from my older [python file system simulator](https://github.com/pnuggie/python-file-system-simulator) to make this.
 
-It's very much still in development. However, the file format is much better than using these: `|` to separate things. Oh, and `traits` are better. Pics at the bottom!
+It's very much still in development. However, I've made some improvements to the way character information is stored, moving away from the original pipe-separated format. Oh, and traits are better. Pics at the bottom!
 
 ## About ^_^
 
@@ -11,6 +11,11 @@ Chan-chan is a small Python command-line program that lets you create, view, sea
 It started as a joke after accidentally typing `.chan` instead of `-chan`. I am a loser, you see. But I would *never* stoop to those losercore playlist levels of loserism. Nonetheless, please enjoy!
 
 **Warning**: swearing. Haha.
+
+| Version | Changes |
+|---|---|
+| v1.0 | Original character file simulator using pipe-separated storage. |
+| v2.0 | Introduced a custom `.chan` text format, individual trait lists, a reader/writer, improved editing and a compact character overview. |
 
 ## Features!
 
@@ -105,7 +110,7 @@ What you see when you first open the program, assuming you have no files. If you
 
 <img width="348" height="386" alt="image" src="https://github.com/user-attachments/assets/130d0c4f-eb68-4d80-a780-12809126e58f" />
 
-Updated editing of character qualities, and a better compact view-er. The compact-ness is better for having multiple characters, but want more than just their names.
+Updated editing of character qualities, and a better compact viewing-er. The compact-ness is better for having multiple characters, but want more than just their names.
 
 <img width="400" height="316" alt="image" src="https://github.com/user-attachments/assets/64dcee7f-cd3c-49b0-a3ab-fe06962a86cb" />
 
