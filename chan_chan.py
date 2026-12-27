@@ -322,7 +322,7 @@ while True: # nice menu huh
 
         print("=== THE .CHAN FORMAT ===")
         print("Chan-chan uses its own little file format to store character information.")
-        print("each file contains a name, an age and a list of traits.")
+        print("each file contains a name, an age, and a list of traits.")
         print("traits can be anything you want! they don't necessarily have to be")
         print("personality traits. you can include lore, descriptions, or short explanations.")
         sleep(2)
