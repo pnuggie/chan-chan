@@ -26,7 +26,7 @@ It started as a joke after accidentally typing `.chan` instead of `-chan`. I am 
 - Edit character names, ages, and individual traits.
 - Add multiple traits to a character, in bullet points!
 - Delete character files (with more than just y/n, makes it more deliberate and hopefully less error-prone).
-- Automatically load previously saved characters when the program starts.
+- Automatically load existing `.chan` files when the program starts.
 - Store character information using a custom, human-readable file format.
 
 ### Easter eggs...
