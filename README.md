@@ -120,7 +120,7 @@ Better editing! Can now edit each trait, and shows the newly changed character f
 
 Total file counter changes. Also, the change from y/n to 'yes i do' hopefully makes it less error-happening-able.
 
-<img width="553" height="467" alt="image" src="https://github.com/user-attachments/assets/f6b6f80d-5ddb-4e7c-9a68-c149b2d0f112" />
+<img width="557" height="473" alt="image" src="https://github.com/user-attachments/assets/6f4bc3d4-8ee8-4e90-b7f1-6055fb264f06" />
 
 Better info section, haha.
 
