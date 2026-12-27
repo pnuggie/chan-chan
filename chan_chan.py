@@ -1,6 +1,7 @@
 
 from time import sleep
 import glob # LMAO
+import getpass # for an easter egg
 from pathlib import Path # another new thing im adding. i dont want to mess with os, so google said this should work...
 
 # repurposed from my file simulator thingamajig
@@ -101,14 +102,14 @@ while True: # nice menu huh
         6. exit
         7. info""") # 8 spaces after 1.
 
-    try:
-        choice = int(input("choose 1-7: "))
-        print()
-    except ValueError:
+    choice = input("choose 1-7: ")
+    print()
+
+    if choice not in ["1", "2", "3", "4", "5", "6", "7", "i love you"]:
         print("invalid input, please enter a number 1-7")
         continue
 
-    if choice == 1: # asks for all the content info whatever needed
+    if choice == "1": # asks for all the content info whatever needed
         name = input("character name: ")
 
         try:
@@ -145,7 +146,7 @@ while True: # nice menu huh
         print(".chan file added!")
         print()
 
-    elif choice == 2:
+    elif choice == "2":
         if len(files) == 0:
             print("no .chan files yet. :( you should make one!")
             print()
@@ -159,7 +160,7 @@ while True: # nice menu huh
         print()
 
 
-    elif choice == 3:
+    elif choice == "3":
         filename = input("enter character name to search: ")
 
         found = False
@@ -188,7 +189,7 @@ while True: # nice menu huh
             print(".chan file not found. :(")
             print()
 
-    elif choice == 4:
+    elif choice == "4":
         filename = input("enter character to delete: ")
 
         found = False
@@ -218,7 +219,7 @@ while True: # nice menu huh
             print("file not found. :(")
             print()
 
-    elif choice == 5:
+    elif choice == "5":
         filename = input("enter character to edit details of: ")
 
         found = False
@@ -295,13 +296,13 @@ while True: # nice menu huh
             print("file not found. :(")
             print()
 
-    elif choice == 6:
+    elif choice == "6":
         savefiles() # final backup
         print("bye bye!! Chan-chan and the others are waiting for you!")
         sleep(2)
         break
 
-    elif choice == 7:
+    elif choice == "7":
         print("hello!! welcome to Chan-chan's info section!")
         sleep(1)
         print()
@@ -346,6 +347,29 @@ while True: # nice menu huh
         print("=== IMPORTANT INFORMATION ===")
         print("Chan-chan has no gender, as Chan-chan doesn't give a shit.")
         print()
+
+    elif choice == "i love you":
+        thisissoddlc = getpass.getuser()
+
+        print("...")
+        sleep(2)
+        print("awh. that's...")
+        sleep(2)
+        print("...so sweet.")
+        sleep(2)
+        print("but ive taken something from you.")
+        sleep(2)
+
+        revealwhatssoddlc = input("would you like to see? (yes/no): ").lower()
+        if revealwhatssoddlc == "yes":
+            print(f"cute os username, {thisissoddlc}.")
+        else:
+            print("hah, it wasn't a real choice anyway.")
+            sleep(2)
+            print(f"cute os username, {thisissoddlc}.")
+
+        sleep(2)
+        print("sleep tight, my love. Chan-chan will never forget you.")
 
     else:
         print("invalid choice, please select 1-7")
