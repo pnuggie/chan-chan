@@ -11,7 +11,7 @@ Chan-chan is a small Python command-line program that lets you create, view, sea
 It started as a joke after accidentally typing `.chan` instead of `-chan`. I am a loser, you see. But I would *never* stoop to those losercore playlist levels of loserism. Nonetheless, please enjoy!
 
 **Warning**: swearing. Haha.
-
+ 
 | Version | Changes |  
 |---|---|
 | v1.0 | Original character file simulator using pipe-separated storage. |
