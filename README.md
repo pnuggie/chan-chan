@@ -1,24 +1,28 @@
-# Chan-chan: to save people to their own special `.chan` file <3 (v1.0)
+# Chan-chan: to save people to their own special `.chan` file <3 ~~(v1.0)~~ v2.0!
+
 Reused parts from my older [python file system simulator](https://github.com/pnuggie/python-file-system-simulator) to make this.
 
-It's very much still in development.
+It's very much still in development. However, the file format is much better than using these: `|` to separate things. Oh, and `traits` are better. Pics at the bottom!
 
 ## About ^_^
 
-Chan-chan is a small Python command-line program that lets you create, view, search, edit, and delete character files using a custom `.chan` file extension. It started as a joke after accidentally typing .chan instead of -chan. I am a loser, you see. But I would *never* stoop to those losercore playlist levels of loserism. Nonetheless, please enjoy!
+Chan-chan is a small Python command-line program that lets you create, view, search, edit and delete character files using a custom `.chan` file extension.
 
-**Warning**: swearing. Haha
+It started as a joke after accidentally typing `.chan` instead of `-chan`. I am a loser, you see. But I would *never* stoop to those losercore playlist levels of loserism. Nonetheless, please enjoy!
 
-Photos/screenshots at the bottom!!
+**Warning**: swearing. Haha.
 
 ## Features!
 
 - Create individual `.chan` character files!
-- View all saved characters.
-- Search for characters by name.
-- Edit character names, ages and traits.
-- Delete character files.
+- View saved characters in a compact overview, including their age and number of traits.
+- Search for characters by name (case-iNsEnSiTiVe!).
+- Edit character names, ages, and individual traits.
+- Add multiple traits to a character, in bullet points!
+- Delete character files (with more than just y/n, makes it more deliberate and hopefully less error-prone).
 - Automatically load previously saved characters when the program starts.
+- Store character information using a custom, human-readable file format.
+- Includes a little easter egg or two. Because why not?
 
 ## What Chan-chan needs to run...
 
@@ -26,11 +30,11 @@ Photos/screenshots at the bottom!!
 
 ### How to run
 
-- Download or clone this repository
-- Make sure Python 3 is installed pls pls pls
+- Download or clone this repository.
+- Make sure Python 3 is installed pls pls pls.
 - Run the Python file from your terminal:
 
-```
+```bash
 python chan_chan.py
 ```
 
@@ -40,66 +44,79 @@ Or `py` if it doesn't work for whatever reason.
 
 ## The `.chan` file format
 
-Each character is stored in a separate `.chan` file. The files contain basic character information, currently consisting of:
+Each character is stored in a separate `.chan` file. These files use a custom plain-text format developed specifically for this project.
+
+Each file currently stores:
 
 - Name
 - Age
-- Traits
-    - however these can kind of be whatever you want, its a long string anyway ¯\_(ツ)_/¯
+- Traits (stored as individual entries in a list)
 
-The `.chan` extension is custom to this project. Currently, the files are plain-text files using a simple structure rather than an established file format. But it's pretty convincing, right?!
+For example:
 
-## Limitations in v1.0
+```text
+Clara's character file!!
 
-This is an early version of the project, therefore it's ~~fucking shit~~ got a few issues, mostly regarding problems if there's a user error. Here's a list:
+========
+
+Name: Clara
+
+Age: 28
+
+Traits:
+- happy
+- blonde
+- green
+```
+
+The program has its own reader and writer for this format. When saving, Python dictionaries and lists are converted into this text structure. When loading, the program reads the file and reconstructs the character's information. I am extremely proud of this. Extremely. EXTREMELY.
+
+...The `.chan` extension is custom to this project. It isn't an established file format, just a customised text file. But it's pretty convincing, right?!
+
+## Limitations in v2.0
+
+This is still an early version of the project. It's ~~fucking shit~~ got a few issues, mostly regarding user errors and file handling.
+
+Here's what I'm currently aware of:
 
 - Character names are used as filenames, meaning duplicate names can overwrite existing character files.
-- `.chan` files use a simple pipe-separated format (`name|age|traits`). Names and traits containing the `|` character can cause loading errors. Very basic I know.
-- Chan-chan expects `.chan` files to follow its original formatting. Manually modifying files into an invalid format may prevent them from loading. But that's kind of on you.
-- Character information is stored and loaded on a single line. Multi-line traits are not currently supported.
+- Character names containing characters that aren't permitted in filenames may cause problems.
+- Manually modifying `.chan` files into an invalid format may prevent them from loading correctly.
+- The program currently has basic error handling for some incorrectly formatted or inaccessible files, but its validation could be improved.
+- Traits are stored as individual lines. The current format does not support multi-line entries within a single trait.
 - `.chan` files are stored in the directory from which the program is run.
-- Non-numeric input when creating a character's age can cause the program to terminate. Again, kinda on you, cause who the hell is typing out numbers in words.
-- The program doesn't currently handle corrupted or incorrectly formatted `.chan` files as gracefully as I'd have liked it to.
+- Age input still needs more robust validation to prevent non-numeric input from causing problems.
 
-Future improvements will be attempts to fix these various issues.
+Future improvements will hopefully address these various issues.
 
 ## Things I discovered
-Pathlib and glob. i am the globglobglankalab the shabadabadobadibalagaslag 
 
-They are interesting though, so I'll have to do some extra learning on them before I add them in any other projects. It's here cause I asked Google very kindly what I could do so it suggested me these. 
+Pathlib and glob. I am the globglobglankalab the shabadabadobadibalagaslag.
+
+They are interesting though, so I'll have to do some extra learning on them before I add them in any other projects. It's here because I asked Google very kindly what I could do, so it suggested me these.
+
+I also learned a little about reading and writing custom file formats, parsing text, and working with dictionaries and lists. Which is pretty cool, actually! :P
 
 ## Here's some photos!
 
-<img width="559" height="269" alt="image" src="https://github.com/user-attachments/assets/6cf1db08-f7a0-4158-9d18-51523f4ac1c8" />
+<img width="522" height="332" alt="image" src="https://github.com/user-attachments/assets/8aef2b50-fdf8-4ce7-90e7-e7fae8e59c42" />
 
-What you see when you first open Chan-chan.
+What you see when you first open the program, assuming you have no files. If you do, it's got a notice at the top with how many files exist.
 
+<img width="348" height="386" alt="image" src="https://github.com/user-attachments/assets/130d0c4f-eb68-4d80-a780-12809126e58f" />
 
-<img width="525" height="126" alt="image" src="https://github.com/user-attachments/assets/5cdb05e6-1843-48ee-81e2-cc43cccd3723" />
+Updated editing of character qualities, and a better compact view-er. The compact-ness is better for having multiple characters, but want more than just their names.
 
-Change specific categories of the character file rather than the entire thing. This is an improvement from the original file sim.
+<img width="400" height="316" alt="image" src="https://github.com/user-attachments/assets/64dcee7f-cd3c-49b0-a3ab-fe06962a86cb" />
 
+Better editing! Can now edit each trait, and shows the newly changed character file.
 
-<img width="443" height="460" alt="image" src="https://github.com/user-attachments/assets/e435f4ec-9843-43ca-8a22-da94248d6135" />
+<img width="291" height="233" alt="image" src="https://github.com/user-attachments/assets/25836c7b-c273-4abd-890a-8cddfd2ad667" />
 
-Add a character. Search up the character with same letters even if not the same case. It's cool.
+Total file counter changes. Also, the change from y/n to 'yes i do' hopefully makes it less error-happening-able.
 
+<img width="553" height="467" alt="image" src="https://github.com/user-attachments/assets/f6b6f80d-5ddb-4e7c-9a68-c149b2d0f112" />
 
-<img width="323" height="118" alt="image" src="https://github.com/user-attachments/assets/04dcb141-53af-436f-8c3b-add161515572" />
-
-The `.chan` file in action.
-
-
-<img width="341" height="182" alt="image" src="https://github.com/user-attachments/assets/7b902390-df35-4e63-9c73-7f48b435274b" />
-
-It remembers how many `.chan` files there are. This is due to `glob.glob("*.chan")` (glob will never not be funny) which returns a list of file paths with my custom extension.
+Better info section, haha.
 
 
-<img width="421" height="87" alt="image" src="https://github.com/user-attachments/assets/223a3862-b737-4a21-a66b-403a4f905147" />
-
-Little easter egg.
-
-
-<img width="331" height="117" alt="image" src="https://github.com/user-attachments/assets/2bc42fcc-cb35-4934-b1f7-1dff59bf7e9a" />
-
-Another little easter egg. The file isn't an actual `.chan` file saved, but because I know people, it's here anyway. Happens even if you have 0 files saved.
