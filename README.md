@@ -1,4 +1,4 @@
-# Chan-chan: to save people to their own special `.chan` file <3 ~~(v1.0)~~ v2.0!
+# Chan-chan: to save people to their own special `.chan` file <3 v2.1!
 
 Reused parts from my older [python file system simulator](https://github.com/pnuggie/python-file-system-simulator) to make this.
 
@@ -16,6 +16,7 @@ It started as a joke after accidentally typing `.chan` instead of `-chan`. I am 
 |---|---|
 | v1.0 | Original character file simulator using pipe-separated storage. |
 | v2.0 | Introduced a custom `.chan` text format, individual trait lists, a reader/writer, improved editing, and a compact character overview. |
+| v2.1 | Added an easter egg: type `i love you` in the main menu to see what happens! |
 
 ## Features!
 
@@ -27,7 +28,12 @@ It started as a joke after accidentally typing `.chan` instead of `-chan`. I am 
 - Delete character files (with more than just y/n, makes it more deliberate and hopefully less error-prone).
 - Automatically load previously saved characters when the program starts.
 - Store character information using a custom, human-readable file format.
-- Includes a little easter egg or two. Because why not?
+
+### Easter eggs...
+
+1. Type `i love you` in the main menu.
+2. Name a character `chan-chan`.
+3. Search for `chan-chan`.
 
 ## What Chan-chan needs to run...
 
