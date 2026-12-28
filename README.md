@@ -16,7 +16,7 @@ It started as a joke after accidentally typing `.chan` instead of `-chan`. I am 
 |---|---|
 | v1.0 | Original character file simulator using pipe-separated storage. |
 | v2.0 | Introduced a custom `.chan` text format, individual trait lists, a reader/writer, improved editing, and a compact character overview. |
-| v2.1 | Added an easter egg...to spoil yourself, scroll down to see the *Easter eggs...* section. |
+| v2.1 | Added a new easter egg! This one's special cause it was harder to do. Scroll down to the *Easter eggs...* section for hints. |
 
 ## Features!
 
@@ -90,7 +90,7 @@ Here's what I'm currently aware of:
 - The program currently has basic error handling for some incorrectly formatted or inaccessible files, but its validation could be improved.
 - Traits are stored as individual lines. The current format does not support multi-line entries within a single trait.
 - `.chan` files are stored in the directory from which the program is run.
-- Age input still needs more robust validation to prevent non-numeric input from causing problems.
+- Age input has basic validation, but could be improved to handle invalid or unexpected values more consistently.
 
 Future improvements will hopefully address these various issues.
 
@@ -114,6 +114,48 @@ I also learned a little about reading and writing custom file formats, parsing t
 3. Search for `chan-chan`.
   - Reveals a secret file! However this is just for show and isn't actually saved.
 
+<details>
+  <summary>
+    
+  ### Spoiler outputs!
+  
+  </summary>
+  
+### 1. Output:
+
+```
+awh. that's...
+...so sweet.
+but ive taken something from you.
+would you like to see? (yes/no):
+```
+If you enter yes:
+
+```
+cute os username, [your OS username].
+sleep tight, my love. Chan-chan will never forget you.
+```
+If you enter anything else:
+
+```
+hah, it wasn't a real choice anyway.
+cute os username, [your OS username].
+sleep tight, my love. Chan-chan will never forget you.
+```
+
+### 2. Output: 
+- `Chan-chan is honoured! But you should try someone else :)`
+  - Same for renaming.
+### 3. Output:
+  
+```
+--- secret file opened! ---
+name: Chan-chan!
+age: forever <3 (born 2026)
+traits: super kawaii!
+```
+</details>
+
 ## Here's some photos!
 
 <img width="522" height="332" alt="image" src="https://github.com/user-attachments/assets/8aef2b50-fdf8-4ce7-90e7-e7fae8e59c42" />
@@ -122,7 +164,7 @@ What you see when you first open the program, assuming you have no files. If you
 
 <img width="348" height="386" alt="image" src="https://github.com/user-attachments/assets/130d0c4f-eb68-4d80-a780-12809126e58f" />
 
-Updated editing of character qualities, and a better compact viewing-er. The compact-ness is better for having multiple characters, but want more than just their names.
+Updated character editing and a more compact overview, showing character ages and trait counts alongside their names.
 
 <img width="400" height="316" alt="image" src="https://github.com/user-attachments/assets/64dcee7f-cd3c-49b0-a3ab-fe06962a86cb" />
 
