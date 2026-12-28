@@ -31,7 +31,7 @@ Oh.
 
 <img width="146" height="149" alt="image" src="https://github.com/user-attachments/assets/2c2730c6-56a3-42fb-9704-175569856409" />
 
-Let's see if this does anything?
+Let's see if removing an og trait does anything?
 
 <img width="178" height="98" alt="image" src="https://github.com/user-attachments/assets/e6fdfe98-239c-4512-9d19-0b6049a8cdfa" />
 
