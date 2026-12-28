@@ -16,7 +16,7 @@ It started as a joke after accidentally typing `.chan` instead of `-chan`. I am 
 |---|---|
 | v1.0 | Original character file simulator using pipe-separated storage. |
 | v2.0 | Introduced a custom `.chan` text format, individual trait lists, a reader/writer, improved editing, and a compact character overview. |
-| v2.1 | Added an easter egg: type `i love you` in the main menu to see what happens! |
+| v2.1 | Added an easter egg...to spoil yourself, scroll down to see the *Easter eggs...* section. |
 
 ## Features!
 
@@ -28,12 +28,6 @@ It started as a joke after accidentally typing `.chan` instead of `-chan`. I am 
 - Delete character files (with more than just y/n, makes it more deliberate and hopefully less error-prone).
 - Automatically load existing `.chan` files when the program starts.
 - Store character information using a custom, human-readable file format.
-
-### Easter eggs...
-
-1. Type `i love you` in the main menu.
-2. Name a character `chan-chan`.
-3. Search for `chan-chan`.
 
 ## What Chan-chan needs to run...
 
@@ -107,6 +101,18 @@ Pathlib and glob. I am the globglobglankalab the shabadabadobadibalagaslag.
 They are interesting though, so I'll have to do some extra learning on them before I add them in any other projects. It's here because I asked Google very kindly what I could do, so it suggested me these.
 
 I also learned a little about reading and writing custom file formats, parsing text, and working with dictionaries and lists. Which is pretty cool, actually! :P
+
+## Easter eggs...
+
+1. Type `i love you` in the main menu (instead of 1-7)
+  - It'll give off real DDLC vibes! Or Chan-chan will look dumb. Either way, it's a cool response.
+
+2. Name a character `chan-chan`.
+  - Returns a special output...
+    - Same with renaming.
+
+3. Search for `chan-chan`.
+  - Reveals a secret file! However this is just for show and isn't actually saved.
 
 ## Here's some photos!
 
