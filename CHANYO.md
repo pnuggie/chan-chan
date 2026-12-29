@@ -113,9 +113,9 @@ print(character)
 
 ```python
 {
-    "name": "Clara",
-    "age": 28,
-    "traits": ["happy", "blonde", "green"]
+    "name": "smiley man",
+    "age": 69,
+    "traits": ["happy!", "smiley", "we dont talk about alton towers."]
 }
 ```
 
