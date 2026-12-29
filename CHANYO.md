@@ -87,7 +87,7 @@ character = {
 chanyo.ccwriting(character)
 ```
 
-This creates a file named `smiley man.chan` in the current working directory.
+This creates a file named `smiley man.chan` in the current working directory. **Note: If a file with the same name already exists, it will be overwritten.**
 
 The function writes the character information into the custom `.chan` text format.
 
