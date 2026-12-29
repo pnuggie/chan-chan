@@ -12,7 +12,7 @@ It started as a joke after accidentally typing `.chan` instead of `-chan`. I am 
 
 **Warning**: swearing. Haha.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+━━━━━━━━━━━━━━━━━━━━
 
 | Version | Changes |  
 |---|---|
@@ -32,7 +32,7 @@ Visit [CHANYO.md](https://github.com/pnuggie/chan-chan/blob/main/CHANYO.md) for 
 
 > Basically, Chan-chan handles character management, while CHANYO handles the conversion between Python data and the `.chan` text format.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+━━━━━━━━━━━━━━━━━━━━
 
 ## Features!
 
