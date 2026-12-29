@@ -16,8 +16,8 @@ It started as a joke after accidentally typing `.chan` instead of `-chan`. I am 
 
 | Version | Changes |  
 |---|---|
-| v1.0 | Original character file simulator using pipe-separated storage. |
-| v2.0 | Introduced a custom `.chan` text format, individual trait lists, a reader/writer, improved editing, and a compact character overview. |
+| **v1.0** | Original character file simulator using pipe-separated storage. |
+| **v2.0** | Introduced a custom `.chan` text format, individual trait lists, a reader/writer, improved editing, and a compact character overview. |
 | v2.1 | Added a new easter egg! This one's special cause it was harder to do. Scroll down to the *Easter eggs...* section for hints. |
 | v2.2 | Separated `.chan` file parsing into a dedicated `ccparsing()` function and fixed `savefiles()` file writing stuff. |
 
