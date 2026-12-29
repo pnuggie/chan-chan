@@ -88,11 +88,11 @@ Traits:
 - green
 ```
 
-The program has its own reader and writer for this format. When saving, Python dictionaries and lists are converted into this text structure. When loading, the program reads the file and reconstructs the character's information. I am extremely proud of this. Extremely. EXTREMELY.
+The program uses the functions provided by Chan-chan: Your Own! to read and write this format. When saving, Python dictionaries and lists are converted into this text structure. When loading, the program reads the file and reconstructs the character's information. ***I am extremely proud of this. Extremely. EXTREMELY.***
 
 ...The `.chan` extension is custom to this project. It isn't an established file format, just a customised text file. But it's pretty convincing, right?!
 
-## Limitations in v2.1
+## Limitations in v2.2
 
 This is still an early version of the project. It's ~~fucking shit~~ got a few issues, mostly regarding user errors and file handling.
 
