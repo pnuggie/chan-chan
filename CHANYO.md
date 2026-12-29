@@ -16,8 +16,6 @@ You don't need Chan-chan itself to use it. If you want to incorporate `.chan` fi
 
 The main application handles character management, while CHANYO handles the conversion between Python data and the `.chan` text format.
 
----
-
 ## Getting started
 
 You don't need to install anything fancy! Wahay! Yay! Yay! Yay! Rejoice! Rejoice! Fist my bump! Amaze amaze amaze! Happy birthday?
