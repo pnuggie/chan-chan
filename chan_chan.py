@@ -2,8 +2,7 @@ from time import sleep
 import glob # LMAO
 import getpass # for an easter egg
 from pathlib import Path # another new thing im adding. i dont want to mess with os, so google said this should work...
-
-# on v2.2
+import chanyo # heh...heh...heh....Chan-Chan: Your Own! is taking shape...
 
 # repurposed from my file simulator thingamajig
 
@@ -24,37 +23,6 @@ def savefiles():
             for trait in f["traits"]:
                 file.write(f"- {trait}\n")
 
-# the parser! now its seperate from loadfiles(), which i think is pretty good.
-def ccparsing(lines):
-     
-    savedfile = { # generic and python readable
-        "name": "",
-        "age": 0,
-        "traits": []
-    }
-
-    readingtraits = False # i dont believe we are reading the traits no
-
-    for line in lines:
-        line = line.strip() # STRIP them apart baby (sorry)
-
-        if line.startswith("Name: "):
-            savedfile["name"] = line[6:] # remove 'Name: ' (yes and the space)
-
-        elif line.startswith("Age: "):
-            savedfile["age"] = int(line[5:]) # same here
-
-        elif line == "Traits:":
-            readingtraits = True # we are reading the traits now!
-
-        elif readingtraits and line.startswith("- "): 
-            savedfile["traits"].append(line[2:]) # to the saved file, locate the traits list, and append this line after removing '- '
-
-    if not savedfile["name"]:
-        raise ValueError("missing character name") # fuuuuuu
-
-    return savedfile
-
 # loading the files and making them accessible in variables AND THEY ARE SPECIAL THEYRE SPECIAL NOW
 def loadfiles():
     chanfiles = glob.glob("*.chan")
@@ -68,7 +36,7 @@ def loadfiles():
             with open(filename, "r") as file:
                 lines = file.readlines()
 
-            savedfile = ccparsing(lines) # well yeah i mean we just reduced the entire thing into a seperate function making my life easier so
+            savedfile = chanyo.ccparsing(lines) # well yeah i mean we just reduced the entire thing into a seperate function making my life easier so
             files.append(savedfile)
 
         except (ValueError, OSError) as error:
