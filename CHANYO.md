@@ -44,7 +44,9 @@ Have fun, *nerd*.
 
 ## Working with character data
 
-CHANYO uses Python dictionaries to represent character information. Yes that's the official abbreviation. I considered CHAN:YO! but that didn't work with the file name, so...stupid symbols...
+CHANYO uses Python dictionaries to represent character information. Yes that's the official abbreviation. I considered CHAN:YO! but that didn't work with the file name, so... 
+
+Stupid symbols...
 
 Anyway, the current expected structure looks like this:
 
@@ -61,6 +63,8 @@ character = {
 | `name` | String | `"smiley man"` |
 | `age` | Integer | `69` |
 | `traits` | List of strings | `["happy!", "smiley", "we dont talk about alton towers."]` |
+
+The dictionary should contain all three keys (`name`, `age` and `traits`) with the expected data types shown above.
 
 These dictionaries can then be used with the functions below.
 
@@ -126,7 +130,10 @@ print(character)
 **Return value:** A dictionary containing the parsed character information.
 
 **Possible errors:**
-- `ValueError` — raised if the character name is missing or the age cannot be converted into an integer. Chan-chan is still in development anyway, so, errors are *bound* to exist. Sorry :(
+- `ValueError` — raised if the character name is missing or the age cannot be converted into an integer.
+- Other malformed or incomplete `.chan` files may also cause problems, as validation is currently limited.
+
+Chan-chan is still in development anyway, so, errors are *bound* to exist. Sorry :(
 
 ## The `.chan` file format
 
@@ -162,6 +169,7 @@ CHANYO is still developing, so there are a few things worth keeping in mind:
 - The current parser expects the custom `.chan` structure described above.
 - Character names are used to determine filenames when writing. That's **bad**. Although integral to the entire purpose of this program, I need to figure out an ID system.
 - Traits are stored as individual lines, so multi-line traits aren't currently supported.
+- Character names containing characters that aren't permitted in filenames may cause errors when writing files.
 - The parser expects age values to be convertible into integers.
 - The current functions don't provide extensive validation of character dictionaries.
 
