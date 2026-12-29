@@ -23,7 +23,7 @@ It started as a joke after accidentally typing `.chan` instead of `-chan`. I am 
 
 ## What's new? It's CHANYO!
 
-- Separated `.chan` parsing and writing functionality.
+- Separated `.chan` parsing and writing functionality into a reusable module.
 - Introduced ***Chan-chan: Your Own!***
 - Improved the organisation and modularity of the codebase.
 - Fixed previous file-saving issues.
