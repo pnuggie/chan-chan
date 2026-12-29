@@ -1,18 +1,17 @@
-def savefiles():
-    for f in files:
-        filename = f["name"] + ".chan"
+def ccwriting(character):
+    filename = character["name"] + ".chan"
 
-        with open(filename, "w") as file:
-            file.write(f"{f['name']}'s character file!!\n\n") # no need for concatenation now
-            file.write("========\n\n")
+    with open(filename, "w") as file:
+        file.write(f"{character['name']}'s character file!!\n\n")
+        file.write("========\n\n")
 
-            file.write(f"Name: {f['name']}\n\n")
-            file.write(f"Age: {f['age']}\n\n")
+        file.write(f"Name: {character['name']}\n\n")
+        file.write(f"Age: {character['age']}\n\n")
 
-            file.write("Traits:\n")
+        file.write("Traits:\n")
 
-            for trait in f["traits"]:
-                file.write(f"- {trait}\n")
+        for trait in character["traits"]:
+            file.write(f"- {trait}\n")
 
 # the parser! now its seperate from loadfiles(), which i think is pretty good.
 def ccparsing(lines):
@@ -44,23 +43,3 @@ def ccparsing(lines):
         raise ValueError("missing character name") # fuuuuuu
 
     return savedfile
-
-# loading the files and making them accessible in variables AND THEY ARE SPECIAL THEYRE SPECIAL NOW
-def loadfiles():
-    chanfiles = glob.glob("*.chan")
-
-    if not chanfiles:
-        print("no .chan file found yet, you should make one!")
-        return
-
-    for filename in chanfiles:
-        try:
-            with open(filename, "r") as file:
-                lines = file.readlines()
-
-            savedfile = ccparsing(lines) # well yeah i mean we just reduced the entire thing into a seperate function making my life easier so
-            files.append(savedfile)
-
-        except (ValueError, OSError) as error:
-            print("could not load", filename, "-", error, ":(")
-
