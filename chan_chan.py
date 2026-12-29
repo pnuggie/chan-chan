@@ -3,6 +3,8 @@ import glob # LMAO
 import getpass # for an easter egg
 from pathlib import Path # another new thing im adding. i dont want to mess with os, so google said this should work...
 
+# on v2.2
+
 # repurposed from my file simulator thingamajig
 
 # saving the files SEPERATELY!!!!!!!!
@@ -11,17 +13,47 @@ def savefiles():
         filename = f["name"] + ".chan"
 
         with open(filename, "w") as file:
-            file.write(f"{f['name']}'s character file!!\n\n") 
+            file.write(f"{f['name']}'s character file!!\n\n") # no need for concatenation now
             file.write("========\n\n")
 
-            file.write("Name: " , f["name"] , "\n\n") 
-            file.write("Age: " , str(f["age"]) , "\n\n")
+            file.write(f"Name: {f['name']}\n\n")
+            file.write(f"Age: {f['age']}\n\n")
 
             file.write("Traits:\n")
 
             for trait in f["traits"]:
-                file.write("- " , trait , "\n")
+                file.write(f"- {trait}\n")
 
+# the parser! now its seperate from loadfiles(), which i think is pretty good.
+def ccparsing(lines):
+     
+    savedfile = { # generic and python readable
+        "name": "",
+        "age": 0,
+        "traits": []
+    }
+
+    readingtraits = False # i dont believe we are reading the traits no
+
+    for line in lines:
+        line = line.strip() # STRIP them apart baby (sorry)
+
+        if line.startswith("Name: "):
+            savedfile["name"] = line[6:] # remove 'Name: ' (yes and the space)
+
+        elif line.startswith("Age: "):
+            savedfile["age"] = int(line[5:]) # same here
+
+        elif line == "Traits:":
+            readingtraits = True # we are reading the traits now!
+
+        elif readingtraits and line.startswith("- "): 
+            savedfile["traits"].append(line[2:]) # to the saved file, locate the traits list, and append this line after removing '- '
+
+    if not savedfile["name"]:
+        raise ValueError("missing character name") # fuuuuuu
+
+    return savedfile
 
 # loading the files and making them accessible in variables AND THEY ARE SPECIAL THEYRE SPECIAL NOW
 def loadfiles():
@@ -36,37 +68,11 @@ def loadfiles():
             with open(filename, "r") as file:
                 lines = file.readlines()
 
-            savedfile = {
-                "name": "",
-                "age": 0,
-                "traits": []
-            }
-
-            readingtraits = False # are we reading traits? no
-
-            for line in lines:
-                line = line.strip()
-
-                if line.startswith("Name: "):
-                    savedfile["name"] = line[6:]
-
-                elif line.startswith("Age: "):
-                    savedfile["age"] = int(line[5:])
-
-                elif line == "Traits:":
-                    readingtraits = True # are we reading traits? yes!
-
-                elif readingtraits and line.startswith("- "):
-                    savedfile["traits"].append(line[2:]) # its like folders, the traits list inside the saved file function..and 2: removes 2 characters, those being '- '
-
-            if not savedfile["name"]:
-                raise ValueError("missing character name")
-
+            savedfile = ccparsing(lines) # well yeah i mean we just reduced the entire thing into a seperate function making my life easier so
             files.append(savedfile)
 
         except (ValueError, OSError) as error:
-            print("could not load", filename, "-", error,":(")
-
+            print("could not load", filename, "-", error, ":(")
 
 # main program
 
