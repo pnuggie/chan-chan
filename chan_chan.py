@@ -46,7 +46,7 @@ print(r"""
 files = []
 loadfiles()
 
-print("Chan-chan: to save anyone to their own special '.chan' file <3 (v2.0)")
+print("Chan-chan: to save anyone to their own special '.chan' file <3 (v2.2)")
 print()
 print("loading Chan-chan...") # pos kept pissing me off during the making of this pos
 
