@@ -1,4 +1,4 @@
-# Chan-chan: to save people to their own special `.chan` file <3 (v2.1)!
+# Chan-chan: to save people to their own special `.chan` file <3 (v2.1.1)!
 
 Reused parts from my older [python file system simulator](https://github.com/pnuggie/python-file-system-simulator) to make this.
 
@@ -19,6 +19,7 @@ It started as a joke after accidentally typing `.chan` instead of `-chan`. I am 
 | v1.0 | Original character file simulator using pipe-separated storage. |
 | v2.0 | Introduced a custom `.chan` text format, individual trait lists, a reader/writer, improved editing, and a compact character overview. |
 | v2.1 | Added a new easter egg! This one's special cause it was harder to do. Scroll down to the *Easter eggs...* section for hints. |
+| v2.1.1 | Separated `.chan` file parsing into a dedicated `ccparsing()` function and fixed `savefiles()` file writing stuff. |
 
 ---
 
