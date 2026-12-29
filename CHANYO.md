@@ -12,7 +12,7 @@ Chan-chan: Your Own! is a Python module designed to let *nerds* work with the `.
 
 You don't need Chan-chan itself to use it. If you want to incorporate `.chan` files into your own Python projects, this is where you'd start.
 
-The main application handles character management, while CHANYO handles the conversion between Python data and the .chan text format.
+The main application handles character management, while CHANYO handles the conversion between Python data and the `.chan` text format.
 
 ---
 
