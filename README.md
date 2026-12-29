@@ -12,7 +12,7 @@ It started as a joke after accidentally typing `.chan` instead of `-chan`. I am 
 
 **Warning**: swearing. Haha.
 
----
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 | Version | Changes |  
 |---|---|
@@ -21,7 +21,16 @@ It started as a joke after accidentally typing `.chan` instead of `-chan`. I am 
 | v2.1 | Added a new easter egg! This one's special cause it was harder to do. Scroll down to the *Easter eggs...* section for hints. |
 | v2.2 | Separated `.chan` file parsing into a dedicated `ccparsing()` function and fixed `savefiles()` file writing stuff. |
 
----
+## What's new? It's CHANYO!
+
+- Separated `.chan` parsing and writing functionality.
+- Introduced ***Chan-chan: Your Own!***
+- Improved the organisation and modularity of the codebase.
+- Fixed previous file-saving issues.
+
+Vist [CHANYO.md](https://github.com/pnuggie/chan-chan/blob/main/CHANYO.md) for more info.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ## Features!
 
