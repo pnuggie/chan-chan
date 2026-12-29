@@ -19,7 +19,7 @@ It started as a joke after accidentally typing `.chan` instead of `-chan`. I am 
 | **v1.0** | Original character file simulator using pipe-separated storage. |
 | **v2.0** | Introduced a custom `.chan` text format, individual trait lists, a reader/writer, improved editing, and a compact character overview. |
 | v2.1 | Added a new easter egg! This one's special cause it was harder to do. Scroll down to the *Easter eggs...* section for hints. |
-| v2.2 | Separated `.chan` file parsing into a dedicated `ccparsing()` function and fixed `savefiles()` file writing stuff. |
+| v2.2 | Separated `.chan` parsing and writing functionality into a reusable module, introducing `ccparsing()` and `ccwriting()`. Also fixed previous file-saving issues. |
 
 ## What's new? It's CHANYO!
 
