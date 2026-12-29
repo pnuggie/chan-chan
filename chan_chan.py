@@ -14,13 +14,13 @@ def savefiles():
             file.write(f"{f['name']}'s character file!!\n\n") 
             file.write("========\n\n")
 
-            file.write("Name: " + f["name"] + "\n\n") # forgot to mention but a friend helped me with this, hence the + and not , that id usually do
-            file.write("Age: " + str(f["age"]) + "\n\n")
+            file.write("Name: " , f["name"] , "\n\n") 
+            file.write("Age: " , str(f["age"]) , "\n\n")
 
             file.write("Traits:\n")
 
             for trait in f["traits"]:
-                file.write("- " + trait + "\n")
+                file.write("- " , trait , "\n")
 
 
 # loading the files and making them accessible in variables AND THEY ARE SPECIAL THEYRE SPECIAL NOW
