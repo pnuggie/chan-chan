@@ -38,8 +38,6 @@ import chanyo
 
 Have fun, *nerd*.
 
----
-
 ## Working with character data
 
 CHANYO uses Python dictionaries to represent character information. Yes that's the official abbreviation. I considered CHAN:YO! but that didn't work with the file name, so... 
