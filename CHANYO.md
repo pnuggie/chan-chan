@@ -6,6 +6,8 @@ This is the `import chanyo` stuff you'll see in the new version of Chan-chan.
 
 I'm very proud of it. It's like my baby. I think.
 
+> You don't need to use the main Chan-chan application to use CHANYO.
+
 ## So, what is it?
 
 Chan-chan: Your Own! is a Python module designed to let *nerds* work with the `.chan` file format independently of the main Chan-chan application.
