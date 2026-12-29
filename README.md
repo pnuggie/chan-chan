@@ -28,7 +28,7 @@ It started as a joke after accidentally typing `.chan` instead of `-chan`. I am 
 - Improved the organisation and modularity of the codebase.
 - Fixed previous file-saving issues.
 
-Vist [CHANYO.md](https://github.com/pnuggie/chan-chan/blob/main/CHANYO.md) for more info.
+Visit [CHANYO.md](https://github.com/pnuggie/chan-chan/blob/main/CHANYO.md) for more info.
 
 > Basically, Chan-chan handles character management, while CHANYO handles the conversion between Python data and the `.chan` text format.
 
