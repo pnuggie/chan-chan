@@ -30,6 +30,8 @@ It started as a joke after accidentally typing `.chan` instead of `-chan`. I am 
 
 Vist [CHANYO.md](https://github.com/pnuggie/chan-chan/blob/main/CHANYO.md) for more info.
 
+> BTW, Chan-chan handles character management, while CHANYO handles the conversion between Python data and the `.chan` text format.
+
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ## Features!
