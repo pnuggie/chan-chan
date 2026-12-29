@@ -12,10 +12,10 @@ def savefiles():
         filename = f["name"] + ".chan"
 
         with open(filename, "w") as file:
-            file.write(f"{f['name']}'s character file!!\n\n")
+            file.write(f"{f['name']}'s character file!!\n\n") 
             file.write("========\n\n")
 
-            file.write("Name: " + f["name"] + "\n\n")
+            file.write("Name: " + f["name"] + "\n\n") # forgot to mention but a friend helped me with this, hence the + and not , that id usually do
             file.write("Age: " + str(f["age"]) + "\n\n")
 
             file.write("Traits:\n")
