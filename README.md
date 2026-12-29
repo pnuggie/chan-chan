@@ -98,7 +98,8 @@ This is still an early version of the project. It's ~~fucking shit~~ got a few i
 
 Here's what I'm currently aware of:
 
-- Character names are used as filenames, meaning duplicate names can overwrite existing character files.
+- Character names are used to determine filenames when writing. That's **bad**, because duplicate filenames can overwrite existing file names.
+    - However, the `name.chan` thing is integral to the entire purpose of this program, so I really need to figure out an ID system...
 - Character names containing characters that aren't permitted in filenames may cause problems.
 - Manually modifying `.chan` files into an invalid format may prevent them from loading correctly.
 - The program currently has basic error handling for some incorrectly formatted or inaccessible files, but its validation could be improved.
