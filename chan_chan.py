@@ -9,19 +9,7 @@ import chanyo # heh...heh...heh....Chan-Chan: Your Own! is taking shape...
 # saving the files SEPERATELY!!!!!!!!
 def savefiles():
     for f in files:
-        filename = f["name"] + ".chan"
-
-        with open(filename, "w") as file:
-            file.write(f"{f['name']}'s character file!!\n\n") # no need for concatenation now
-            file.write("========\n\n")
-
-            file.write(f"Name: {f['name']}\n\n")
-            file.write(f"Age: {f['age']}\n\n")
-
-            file.write("Traits:\n")
-
-            for trait in f["traits"]:
-                file.write(f"- {trait}\n")
+        chanyo.ccwriting(f) # HEHEHEHHAHAHAHAHAHAHAHAHH
 
 # loading the files and making them accessible in variables AND THEY ARE SPECIAL THEYRE SPECIAL NOW
 def loadfiles():
@@ -36,7 +24,7 @@ def loadfiles():
             with open(filename, "r") as file:
                 lines = file.readlines()
 
-            savedfile = chanyo.ccparsing(lines) # well yeah i mean we just reduced the entire thing into a seperate function making my life easier so
+            savedfile = chanyo.ccparsing(lines) # NOTICE ANYTHING SPECIAL? ANYTHING CUSTOM?
             files.append(savedfile)
 
         except (ValueError, OSError) as error:
