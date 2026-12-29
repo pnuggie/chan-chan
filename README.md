@@ -35,7 +35,7 @@ Visit [CHANYO.md](https://github.com/pnuggie/chan-chan/blob/main/CHANYO.md) for 
 > Basically, Chan-chan handles character management, while CHANYO handles the conversion between Python data and the `.chan` text format.
 
 ━━━━━━━━━━━━━━━━━━━━
----
+-
 
 ## Features!
 
@@ -176,6 +176,8 @@ traits: super kawaii!
 ```
 </details>
 
+━━━━━━━━━━━━━━━━━━━━
+-
 ## Here's some photos!
 
 <img width="522" height="332" alt="image" src="https://github.com/user-attachments/assets/8aef2b50-fdf8-4ce7-90e7-e7fae8e59c42" />
